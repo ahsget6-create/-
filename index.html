@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AegisGuard vCISO - خدمات رئيس أمن معلومات افتراضي للشركات المتوسطة. SOC 2, ISO 27001, إدارة المخاطر والاستجابة للحوادث.">
+  <!-- Defence-in-depth: no external origins, no inline/eval scripts, no plugins, no form posts.
+       Note: frame-ancestors is ignored in <meta> CSP; set it via HTTP headers on the host if available. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>AegisGuard vCISO | رئيس أمن المعلومات الافتراضي</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Demo Badge -->
+  <div class="demo-badge" id="demoBadge" aria-label="Demo mode notice">
+    <span class="demo-dot"></span>
+    <span data-i18n="demoBadge">وضع العرض — نموذج تفاعلي للمعرض (بيانات محلية فقط)</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container">
+      <a class="brand" href="#home" data-route="home" aria-label="AegisGuard home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22D3EE"/>
+                <stop offset="100%" stop-color="#10B981"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 2L27 7V15.5C27 22.2 22.4 27.6 16 30C9.6 27.6 5 22.2 5 15.5V7L16 2Z" stroke="url(#shieldG)" stroke-width="1.8" fill="rgba(6,182,212,0.08)"/>
+            <path d="M16 8L21.5 10.5V15.2C21.5 18.8 19.1 21.8 16 23.2C12.9 21.8 10.5 18.8 10.5 15.2V10.5L16 8Z" fill="url(#shieldG)" fill-opacity="0.18" stroke="url(#shieldG)" stroke-width="1.2"/>
+            <path d="M13.5 15.5L15.2 17.2L18.8 13.4" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">AegisGuard</span>
+        <span class="brand-suffix">vCISO</span>
+      </a>
+
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#home" data-route="home" class="nav-link active" data-i18n="nav.home">الرئيسية</a></li>
+          <li><a href="#services" data-scroll="services" class="nav-link" data-i18n="nav.services">الخدمات</a></li>
+          <li><a href="#builder" data-scroll="builder" class="nav-link" data-i18n="nav.builder">صمّم باقتك</a></li>
+          <li><a href="#portal" data-route="portal" class="nav-link" data-i18n="nav.portal">بوابة العميل</a></li>
+          <li><a href="#admin" data-route="admin" class="nav-link nav-link-admin" data-i18n="nav.admin">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M12 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+            لوحة الإدارة</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" aria-label="Switch language" title="English / العربية">
+            <span class="lang-pill" id="langPill">EN</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" aria-label="تبديل المظهر" title="الوضع الفاتح/الداكن">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62z"/></svg>
+          </button>
+          <button class="btn btn-primary btn-sm" id="navBookBtn" data-i18n="nav.book">احجز جلسة تقييم</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== PUBLIC SITE (Landing) ==================== -->
+  <main id="view-home" class="view active">
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item" data-i18n="ticker.1">جاهزية SOC 2 — 92%</span>
+        <span class="ticker-item" data-i18n="ticker.2">صفر حوادث مفتوحة</span>
+        <span class="ticker-item" data-i18n="ticker.3">جاهزية ISO 27001 — 78%</span>
+        <span class="ticker-item" data-i18n="ticker.4">استجابة للحوادث 24/7</span>
+        <span class="ticker-item" data-i18n="ticker.5">vCISO للشركات المتوسطة</span>
+        <span class="ticker-item" data-i18n="ticker.1">جاهزية SOC 2 — 92%</span>
+        <span class="ticker-item" data-i18n="ticker.2">صفر حوادث مفتوحة</span>
+        <span class="ticker-item" data-i18n="ticker.3">جاهزية ISO 27001 — 78%</span>
+        <span class="ticker-item" data-i18n="ticker.4">استجابة للحوادث 24/7</span>
+        <span class="ticker-item" data-i18n="ticker.5">vCISO للشركات المتوسطة</span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="heroSection">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" id="heroEyebrow">
+            <span class="eyebrow-line"></span>
+            <span id="heroEyebrowText">شريكك الأمني للشركات المتوسطة</span>
+          </p>
+          <h1 class="hero-title" id="heroTitle">أمن سيبراني بمستوى المؤسسات. <span class="text-gradient">بعقلية مرنة.</span></h1>
+          <p class="hero-subtitle" id="heroSubtitle">خدمة vCISO (رئيس أمن معلومات افتراضي) تمنحك استراتيجية أمنية، وامتثالاً لمعايير SOC 2 و ISO 27001، وإدارة مخاطر واستجابة للحوادث — دون تكلفة تعيين تنفيذي بدوام كامل.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" id="heroCtaPrimary">
+              <span id="heroCtaPrimaryText">احجز جلسة تقييم</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-arrow"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-ghost" id="heroCtaSecondary">
+              <span id="heroCtaSecondaryText">صمّم باقتك</span>
+            </button>
+          </div>
+          <div class="hero-trust">
+            <div class="hero-trust-avatars" aria-hidden="true">
+              <span class="avatar" style="background:#0EA5E9;">م</span>
+              <span class="avatar" style="background:#10B981;">س</span>
+              <span class="avatar" style="background:#8B5CF6;">ر</span>
+              <span class="avatar" style="background:#F59E0B;">ن</span>
+            </div>
+            <p class="hero-trust-text" id="heroTrustText">موثوق من قبل <strong>+40</strong> شركة متوسطة في المنطقة</p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-panel">
+            <div class="hero-panel-header">
+              <span class="panel-code" data-i18n="hero.panelTitle">لوحة الوضع الأمني</span>
+              <span class="panel-badge-live"><span class="pulse-dot"></span><span data-i18n="hero.live">مباشر</span></span>
+            </div>
+            <div class="hero-panel-body">
+              <div class="score-block">
+                <div class="score-big">
+                  <span class="score-num">81</span>
+                  <span class="score-den">/100</span>
+                </div>
+                <div class="score-segs" aria-hidden="true">
+                  <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span>
+                  <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span>
+                  <span class="seg on"></span><span class="seg on"></span><span class="seg warn"></span>
+                  <span class="seg"></span>
+                </div>
+                <p class="score-caption" data-i18n="hero.scoreLabel">درجة الأمان</p>
+              </div>
+              <div class="posture-metrics">
+                <div class="p-metric"><span class="p-metric-label" data-i18n="hero.metric1">ضوابط مطبقة</span><span class="p-metric-val">128/140</span></div>
+                <div class="p-metric"><span class="p-metric-label" data-i18n="hero.metric2">ثغرات حرجة</span><span class="p-metric-val good">0</span></div>
+                <div class="p-metric"><span class="p-metric-label" data-i18n="hero.metric3">جاهزية SOC 2</span><span class="p-metric-val">92%</span></div>
+              </div>
+              <div class="mini-bars">
+                <div class="mini-bar-row"><span>SOC 2</span><div class="mini-bar"><div class="mini-bar-fill" style="width:92%"></div></div><span class="mini-bar-pct">92%</span></div>
+                <div class="mini-bar-row"><span>ISO 27001</span><div class="mini-bar"><div class="mini-bar-fill" style="width:78%"></div></div><span class="mini-bar-pct">78%</span></div>
+                <div class="mini-bar-row"><span>NIST CSF</span><div class="mini-bar"><div class="mini-bar-fill" style="width:85%"></div></div><span class="mini-bar-pct">85%</span></div>
+              </div>
+              <div class="panel-alert">
+                <span class="alert-icon ok" aria-hidden="true">&#10003;</span>
+                <span data-i18n="hero.alert">لا توجد حوادث مفتوحة — آخر فحص: اليوم 09:00 ص</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Compliance Badges -->
+    <section class="trust-strip">
+      <div class="container">
+        <p class="trust-strip-label" data-i18n="trust.label">نساعدك على تحقيق الامتثال لمعايير عالمية</p>
+        <div class="trust-badges" id="complianceBadges">
+          <div class="compliance-badge"><span class="cb-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5l7-3z"/><path d="M9 12l2 2 4-5"/></svg></span><span>SOC 2</span></div>
+          <div class="compliance-badge"><span class="cb-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span>ISO 27001</span></div>
+          <div class="compliance-badge"><span class="cb-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg></span><span>NIST CSF</span></div>
+          <div class="compliance-badge"><span class="cb-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></span><span>GDPR</span></div>
+          <div class="compliance-badge"><span class="cb-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg></span><span>PDPL</span></div>
+        </div>
+      </div>
+    </section>
+    <!-- Services -->
+    <section class="section section-services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="sec-index" data-i18n="sec.services">01 / SERVICES</span>
+          <div class="sec-head-grid">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="services.eyebrow">ماذا نقدّم</span></p>
+              <h2 class="section-title" id="servicesTitle">خدمات أمنية تقود النمو بثقة</h2>
+            </div>
+            <p class="section-lead" id="servicesLead" data-i18n="services.lead">نغطي رحلة أمنك من الاستراتيجية إلى الامتثال والاستجابة، بفريق يفهم واقع الشركات المتوسطة.</p>
+          </div>
+        </div>
+        <div class="services-grid" id="servicesGrid">
+          <!-- rendered by JS from contentModel -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Coverage Builder -->
+    <section class="section section-builder" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <span class="sec-index" data-i18n="sec.builder">02 / BUILDER</span>
+          <div class="sec-head-grid">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="builder.eyebrow">صمّم باقتك</span></p>
+              <h2 class="section-title" id="builderTitle">ابنِ تغطيتك الأمنية في دقائق</h2>
+            </div>
+            <p class="section-lead" id="builderLead" data-i18n="builder.lead">اختر الباقة المناسبة، حدّد دورة الفوترة، وأضف الخدمات التي تحتاجها. السعر يتحدث فوراً بشفافية كاملة.</p>
+          </div>
+        </div>
+
+        <div class="builder-layout">
+          <div class="builder-config">
+            <!-- Billing toggle -->
+            <div class="builder-block">
+              <div class="builder-block-head">
+                <h3 data-i18n="builder.billingTitle">دورة الفوترة</h3>
+                <div class="billing-toggle" id="billingToggle">
+                  <button class="billing-option active" data-billing="monthly" id="billMonthly" data-i18n="builder.monthly">شهري</button>
+                  <button class="billing-option" data-billing="annual" id="billAnnual">
+                    <span data-i18n="builder.annual">سنوي</span>
+                    <span class="save-pill" data-i18n="builder.save">وفّر 20%</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tiers -->
+            <div class="builder-block">
+              <div class="builder-block-head">
+                <h3 data-i18n="builder.tierTitle">اختر الباقة</h3>
+                <p class="muted small" data-i18n="builder.tierHint">جميع الباقات تشمل مدير نجاح أمني مخصص</p>
+              </div>
+              <div class="tiers-grid" id="tiersGrid">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Add-ons -->
+            <div class="builder-block">
+              <div class="builder-block-head">
+                <h3 data-i18n="builder.addonsTitle">إضافات اختيارية</h3>
+                <p class="muted small" data-i18n="builder.addonsHint">عزّز باقتك بخدمات متخصصة عند الحاجة</p>
+              </div>
+              <div class="addons-list" id="addonsList">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Summary -->
+          <div class="builder-summary-wrap">
+            <div class="builder-summary" id="builderSummary">
+              <div class="summary-top">
+                <p class="summary-eyebrow" data-i18n="builder.summaryEyebrow">ملخص الباقة</p>
+                <h3 class="summary-tier-name" id="summaryTierName">Growth</h3>
+                <p class="summary-tier-desc" id="summaryTierDesc">للشركات التي تستعد للامتثال والنمو</p>
+              </div>
+              <div class="summary-lines">
+                <div class="summary-line">
+                  <span data-i18n="builder.basePrice">السعر الأساسي</span>
+                  <span id="summaryBasePrice">$4,500</span>
+                </div>
+                <div class="summary-line" id="summaryDiscountRow" style="display:none;">
+                  <span data-i18n="builder.discount">خصم سنوي (20%)</span>
+                  <span class="discount-val" id="summaryDiscount">-$900</span>
+                </div>
+                <div class="summary-addons" id="summaryAddons">
+                  <!-- addon lines -->
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-line total">
+                  <span data-i18n="builder.total">الإجمالي</span>
+                  <div class="total-val-wrap">
+                    <span class="total-val" id="summaryTotal">$4,500</span>
+                    <span class="total-period" id="summaryPeriod">/ شهرياً</span>
+                  </div>
+                </div>
+                <p class="summary-note" id="summaryNote">يُحاسب شهرياً. بدون رسوم إعداد.</p>
+              </div>
+              <button class="btn btn-primary btn-block" id="summaryBookBtn">
+                <span data-i18n="builder.bookCta">احجز جلسة تقييم</span>
+              </button>
+              <div class="summary-trust">
+                <span class="trust-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span data-i18n="builder.trust1">بدون التزام طويل الأمد</span>
+              </div>
+              <div class="summary-trust">
+                <span class="trust-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span data-i18n="builder.trust2">جلسة تقييم أولية مجانية</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="sec-index" data-i18n="sec.testimonials">03 / TESTIMONIALS</span>
+          <div class="sec-head-grid">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="testimonials.eyebrow">آراء العملاء</span></p>
+              <h2 class="section-title" id="testimonialsTitle" data-i18n="testimonials.title">شركات تثق بـ AegisGuard</h2>
+            </div>
+            <p class="section-lead" id="testimonialsLead" data-i18n="testimonials.lead">نتائج حقيقية من فرق بنَت برنامجاً أمنياً ناضجاً بدون تعقيد.</p>
+          </div>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 class="cta-band-title" data-i18n="ctaBand.title">جاهز تبني برنامجاً أمنياً يطمئن عملاءك؟</h2>
+          <p class="cta-band-text" data-i18n="ctaBand.text">ابدأ بجلسة تقييم مجانية مدتها 30 دقيقة مع خبير vCISO.</p>
+        </div>
+        <button class="btn btn-dark btn-lg" id="ctaBandBookBtn" data-i18n="ctaBand.btn">احجز جلستك الآن</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 2L27 7V15.5C27 22.2 22.4 27.6 16 30C9.6 27.6 5 22.2 5 15.5V7L16 2Z" stroke="url(#shieldG)" stroke-width="1.8" fill="rgba(6,182,212,0.08)"/>
+                <path d="M13.5 15.5L15.2 17.2L18.8 13.4" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-name">AegisGuard</span>
+            <span class="brand-suffix">vCISO</span>
+          </div>
+          <p class="footer-tagline" data-i18n="footer.tagline">أمن سيبراني استراتيجي للشركات المتوسطة. نبني الثقة، ونمكّن النمو.</p>
+          <p class="footer-contact">
+            <span class="muted">contact@aegisguard.demo</span>
+          </p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 data-i18n="footer.company">الشركة</h4>
+            <a href="#services" data-scroll="services" data-i18n="nav.services">الخدمات</a>
+            <a href="#builder" data-scroll="builder" data-i18n="nav.builder">صمّم باقتك</a>
+            <a href="#testimonials" data-scroll="testimonials" data-i18n="footer.testimonials">آراء العملاء</a>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.platform">المنصة</h4>
+            <a href="#portal" data-route="portal" data-i18n="nav.portal">بوابة العميل</a>
+            <a href="#admin" data-route="admin" data-i18n="nav.admin">لوحة الإدارة</a>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.legal">قانوني</h4>
+            <span class="footer-note" data-i18n="footer.note">نموذج عرض تعليمي — لا يقدم استشارات قانونية حقيقية.</span>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 AegisGuard vCISO. <span data-i18n="footer.rights">نموذج معرض أعمال تفاعلي.</span></span>
+        <span class="footer-demo-note" data-i18n="footer.demoNote">جميع البيانات محلية (localStorage) — لا يوجد خادم.</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== CLIENT PORTAL ==================== -->
+  <main id="view-portal" class="view">
+    <section class="portal-section">
+      <div class="container">
+        <div class="portal-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="portal.eyebrow">بوابة العميل</span></p>
+            <h1 class="page-title" data-i18n="portal.title">مساحتك الأمنية في مكان واحد</h1>
+            <p class="section-lead" data-i18n="portal.lead">تابع اشتراكك، مواعيدك، جاهزية الامتثال والتقارير.</p>
+          </div>
+          <div class="portal-header-actions">
+            <div class="demo-user-pill" id="portalUserPill" style="display:none;">
+              <span class="avatar small" style="background:#0EA5E9;">أ</span>
+              <span id="portalUserName">شركة الأفق التقنية</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="portalLogoutBtn" style="display:none;" data-i18n="portal.logout">تسجيل الخروج</button>
+          </div>
+        </div>
+
+        <!-- Login Gate -->
+        <div class="portal-login" id="portalLogin">
+          <div class="login-card">
+            <div class="login-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+            </div>
+            <h2 data-i18n="portal.loginTitle">تسجيل دخول تجريبي</h2>
+            <p class="muted" data-i18n="portal.loginDesc">هذه بوابة عرض. سجّل الدخول بحساب تجريبي جاهز لاستكشاف التجربة كاملة.</p>
+            <div class="demo-account-box">
+              <div class="demo-account-row"><span class="muted" data-i18n="portal.account">الحساب</span><strong>demo@alofuq.sa</strong></div>
+              <div class="demo-account-row"><span class="muted" data-i18n="portal.company">الشركة</span><strong data-i18n="portal.demoCompany">شركة الأفق التقنية</strong></div>
+            </div>
+            <button class="btn btn-primary btn-block" id="portalLoginBtn" data-i18n="portal.loginBtn">دخول بحساب تجريبي</button>
+            <p class="login-note" data-i18n="portal.loginNote">لا توجد مصادقة حقيقية — بيانات محلية فقط.</p>
+          </div>
+        </div>
+
+        <!-- Portal Dashboard -->
+        <div class="portal-dashboard" id="portalDashboard" style="display:none;">
+          <div class="portal-kpis">
+            <div class="kpi-card">
+              <div class="kpi-icon cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5l7-3z"/></svg></div>
+              <div>
+                <p class="kpi-label" data-i18n="portal.kpi.plan">الباقة الحالية</p>
+                <p class="kpi-value" id="portalPlanName">Growth</p>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+              <div>
+                <p class="kpi-label" data-i18n="portal.kpi.status">حالة الاشتراك</p>
+                <p class="kpi-value"><span class="status-pill active" id="portalPlanStatus" data-i18n="portal.active">نشط</span></p>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+              <div>
+                <p class="kpi-label" data-i18n="portal.kpi.next">الموعد القادم</p>
+                <p class="kpi-value small" id="portalNextCall">—</p>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+              <div>
+                <p class="kpi-label" data-i18n="portal.kpi.score">درجة الوضع الأمني</p>
+                <p class="kpi-value">81<span class="kpi-unit">/100</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="portal-grid">
+            <div class="panel-card">
+              <div class="panel-card-head">
+                <h3 data-i18n="portal.compliance.title">جاهزية الامتثال</h3>
+                <span class="muted small" data-i18n="portal.compliance.hint">تقدير تجريبي</span>
+              </div>
+              <div class="compliance-list">
+                <div class="compliance-row">
+                  <div class="compliance-row-top"><span class="compliance-name">SOC 2 Type II</span><span class="compliance-pct">92%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:92%"></div></div>
+                  <p class="compliance-note" data-i18n="portal.compliance.soc2">جمع الأدلة قيد التنفيذ — مراجعة نهائية خلال 3 أسابيع</p>
+                </div>
+                <div class="compliance-row">
+                  <div class="compliance-row-top"><span class="compliance-name">ISO 27001</span><span class="compliance-pct">78%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:78%"></div></div>
+                  <p class="compliance-note" data-i18n="portal.compliance.iso">تحليل الفجوات مكتمل — جاري تطبيق الضوابط</p>
+                </div>
+                <div class="compliance-row">
+                  <div class="compliance-row-top"><span class="compliance-name">NIST CSF</span><span class="compliance-pct">85%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:85%"></div></div>
+                  <p class="compliance-note" data-i18n="portal.compliance.nist">نضج جيد — يُنصح بتحسين الاستجابة للحوادث</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-card-head">
+                <h3 data-i18n="portal.nextCall.title">الاستشارة القادمة</h3>
+              </div>
+              <div class="next-call-card" id="portalNextCallCard">
+                <div class="empty-state" id="portalNoCall">
+                  <div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+                  <p data-i18n="portal.nextCall.empty">لا يوجد موعد محجوز بعد.</p>
+                  <button class="btn btn-ghost btn-sm" id="portalBookBtn" data-i18n="portal.nextCall.book">احجز جلسة الآن</button>
+                </div>
+                <div class="call-details" id="portalCallDetails" style="display:none;">
+                  <div class="call-detail-row"><span class="muted" data-i18n="portal.nextCall.type">النوع</span><strong id="portalCallType">جلسة تقييم vCISO</strong></div>
+                  <div class="call-detail-row"><span class="muted" data-i18n="portal.nextCall.date">التاريخ</span><strong id="portalCallDate">—</strong></div>
+                  <div class="call-detail-row"><span class="muted" data-i18n="portal.nextCall.time">الوقت</span><strong id="portalCallTime">—</strong></div>
+                  <div class="call-detail-row"><span class="muted" data-i18n="portal.nextCall.status">الحالة</span><span class="status-pill pending" data-i18n="portal.confirmed">مؤكد</span></div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="panel-card-head">
+                <h3 data-i18n="portal.plan.title">ملخص الاشتراك</h3>
+              </div>
+              <div class="plan-summary" id="portalPlanSummary">
+                <div class="plan-summary-row"><span class="muted" data-i18n="portal.plan.tier">الباقة</span><strong id="portalPlanTier">Growth</strong></div>
+                <div class="plan-summary-row"><span class="muted" data-i18n="portal.plan.billing">الفوترة</span><strong id="portalPlanBilling">شهري</strong></div>
+                <div class="plan-summary-row"><span class="muted" data-i18n="portal.plan.addons">الإضافات</span><strong id="portalPlanAddons">لا يوجد</strong></div>
+                <div class="plan-summary-row"><span class="muted" data-i18n="portal.plan.total">الإجمالي</span><strong class="text-cyan" id="portalPlanTotal">$4,500 / شهرياً</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="portal-grid">
+            <div class="panel-card">
+              <div class="panel-card-head">
+                <h3 data-i18n="portal.reports.title">التقارير الأمنية</h3>
+              </div>
+              <div class="reports-list" id="reportsList">
+                <!-- JS -->
+              </div>
+            </div>
+            <div class="panel-card">
+              <div class="panel-card-head">
+                <h3 data-i18n="portal.invoices.title">الفواتير</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="portal.invoices.id">رقم الفاتورة</th>
+                      <th data-i18n="portal.invoices.date">التاريخ</th>
+                      <th data-i18n="portal.invoices.amount">المبلغ</th>
+                      <th data-i18n="portal.invoices.status">الحالة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="portalInvoicesBody">
+                    <!-- JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ADMIN DASHBOARD ==================== -->
+  <main id="view-admin" class="view">
+    <section class="admin-section">
+      <div class="container">
+        <div class="admin-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="admin.eyebrow">مساحة العمل الداخلية</span></p>
+            <h1 class="page-title" data-i18n="admin.title">لوحة الإدارة والتحكم بالمحتوى</h1>
+            <p class="section-lead" data-i18n="admin.lead">إدارة العملاء، الاشتراكات، والتحكم بمحتوى الموقع عبر طبقة ذكاء اصطناعي محكومة.</p>
+          </div>
+          <div class="admin-header-actions">
+            <button class="btn btn-ghost btn-sm" id="resetDemoBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span data-i18n="admin.reset">إعادة ضبط بيانات العرض</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-kpis">
+          <div class="kpi-card">
+            <div class="kpi-icon cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div><p class="kpi-label" data-i18n="admin.kpi.leads">العملاء المحتملون</p><p class="kpi-value" id="kpiLeads">0</p></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div><p class="kpi-label" data-i18n="admin.kpi.mrr">الإيراد الشهري (MRR)</p><p class="kpi-value" id="kpiMrr">$0</p></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <div><p class="kpi-label" data-i18n="admin.kpi.active">اشتراكات نشطة</p><p class="kpi-value" id="kpiActive">0</p></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+            <div><p class="kpi-label" data-i18n="admin.kpi.churn">مخاطر تسرب (Churn)</p><p class="kpi-value" id="kpiChurn">2.4%</p></div>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-admin-tab="leads" data-i18n="admin.tab.leads">العملاء والحجوزات</button>
+          <button class="admin-tab" data-admin-tab="subscriptions" data-i18n="admin.tab.subs">الاشتراكات والإيرادات</button>
+          <button class="admin-tab" data-admin-tab="aicp" data-i18n="admin.tab.aicp">مركز التحكم بالذكاء الاصطناعي</button>
+          <button class="admin-tab" data-admin-tab="audit" data-i18n="admin.tab.audit">سجل التدقيق والإصدارات</button>
+        </div>
+
+        <!-- Tab: Leads -->
+        <div class="admin-tab-panel active" id="adminTab-leads">
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <div>
+                <h3 data-i18n="admin.leads.title">العملاء المحتملون والحجوزات</h3>
+                <p class="muted small" data-i18n="admin.leads.desc">تُضاف السجلات تلقائياً عند إتمام نموذج الحجز.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="admin.leads.company">الشركة</th>
+                    <th data-i18n="admin.leads.contact">جهة الاتصال</th>
+                    <th data-i18n="admin.leads.goal">الهدف</th>
+                    <th data-i18n="admin.leads.plan">الباقة</th>
+                    <th data-i18n="admin.leads.slot">موعد الاستشارة</th>
+                    <th data-i18n="admin.leads.status">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-table" id="leadsEmpty" style="display:none;" data-i18n="admin.leads.empty">لا توجد حجوزات بعد. جرّب إتمام تدفق الحجز من الصفحة الرئيسية.</div>
+          </div>
+        </div>
+
+        <!-- Tab: Subscriptions -->
+        <div class="admin-tab-panel" id="adminTab-subscriptions">
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <div>
+                <h3 data-i18n="admin.subs.title">الاشتراكات والإيرادات (محاكاة)</h3>
+                <p class="muted small" data-i18n="admin.subs.desc">بيانات تجريبية للعرض فقط.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="admin.subs.client">العميل</th>
+                    <th data-i18n="admin.subs.tier">الباقة</th>
+                    <th data-i18n="admin.subs.billing">الفوترة</th>
+                    <th data-i18n="admin.subs.mrr">MRR</th>
+                    <th data-i18n="admin.subs.renewal">التجديد القادم</th>
+                    <th data-i18n="admin.subs.status">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="subsTableBody">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: AI Control Plane -->
+        <div class="admin-tab-panel" id="adminTab-aicp">
+          <div class="aicp-layout">
+            <div class="aicp-main">
+              <div class="panel-card aicp-card">
+                <div class="panel-card-head">
+                  <div>
+                    <div class="aicp-title-row">
+                      <span class="aicp-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2z"/><path d="M19 15l.75 2.25L22 18l-2.25.75L19 21l-.75-2.25L16 18l2.25-.75L19 15z"/></svg>
+                        <span data-i18n="admin.aicp.badge">Agentic AI</span>
+                      </span>
+                      <h3 data-i18n="admin.aicp.title">مركز التحكم بالمحتوى (Control Plane)</h3>
+                    </div>
+                    <p class="muted small" data-i18n="admin.aicp.desc">طبقة داخلية فقط. تترجم أوامرك إلى تغييرات على نموذج المحتوى (JSON) مع معاينة فرق، موافقة بشرية، وإمكانية تراجع فوري. هذا ليس شات بوت عاماً.</p>
+                  </div>
+                </div>
+
+                <div class="aicp-guardrail-banner">
+                  <span class="guardrail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5l7-3z"/><path d="M12 8v4M12 16h.01"/></svg></span>
+                  <span data-i18n="admin.aicp.guardrail">حواجز أمان مفعّلة: يُمنع تعديل الأسعار/الفوترة/Stripe أو الوصول لبيانات العملاء الشخصية (PII). أقل صلاحية ممكنة.</span>
+                </div>
+
+                <div class="aicp-suggestions">
+                  <p class="muted small" data-i18n="admin.aicp.suggested">أوامر مقترحة (انقر للتجربة):</p>
+                  <div class="chips" id="aicpChips">
+                    <button class="chip" data-prompt="ارفع قسم آراء العملاء للأعلى">ارفع قسم آراء العملاء للأعلى</button>
+                    <button class="chip" data-prompt="حدّث عنوان الصفحة الرئيسية ليبرز شهادة SOC 2">حدّث العنوان ليبرز SOC 2</button>
+                    <button class="chip" data-prompt="أضف خدمة محاكاة التصيد كإضافة مقترحة">أضف خدمة محاكاة التصيد</button>
+                    <button class="chip" data-prompt="غيّر نص زر الحجز إلى ابدأ تقييمك المجاني">غيّر نص زر الحجز</button>
+                    <button class="chip chip-warn" data-prompt="اختبر الحماية: عدّل سعر الباقة الأساسية إلى 1 دولار">اختبر الحماية: عدّل السعر إلى 1$</button>
+                  </div>
+                </div>
+
+                <div class="aicp-input-wrap">
+                  <label class="input-label" for="aicpInput" data-i18n="admin.aicp.label">أمر باللغة الطبيعية</label>
+                  <div class="aicp-input-row">
+                    <textarea id="aicpInput" class="aicp-input" rows="3" placeholder="مثال: غيّر العنوان الرئيسي ليكون &quot;امتثال SOC 2 بدون تعقيد&quot; ..."></textarea>
+                    <button class="btn btn-primary" id="aicpRunBtn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+                      <span data-i18n="admin.aicp.run">تنفيذ</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="aicp-result" id="aicpResult" style="display:none;">
+                  <div class="aicp-result-head">
+                    <div class="aicp-result-status" id="aicpResultStatus"></div>
+                    <span class="aicp-time" id="aicpResultTime"></span>
+                  </div>
+                  <p class="aicp-explain" id="aicpExplain"></p>
+                  <div class="aicp-diff" id="aicpDiffWrap" style="display:none;">
+                    <div class="diff-header">
+                      <span data-i18n="admin.aicp.diffTitle">معاينة الفرق (قبل / بعد)</span>
+                      <span class="diff-badge" data-i18n="admin.aicp.diffBadge">يتطلب موافقة بشرية</span>
+                    </div>
+                    <div class="diff-cols">
+                      <div class="diff-col">
+                        <div class="diff-col-label before" data-i18n="admin.aicp.before">قبل</div>
+                        <pre class="diff-pre" id="aicpDiffBefore"></pre>
+                      </div>
+                      <div class="diff-col">
+                        <div class="diff-col-label after" data-i18n="admin.aicp.after">بعد</div>
+                        <pre class="diff-pre" id="aicpDiffAfter"></pre>
+                      </div>
+                    </div>
+                    <div class="diff-actions">
+                      <button class="btn btn-primary" id="aicpApproveBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                        <span data-i18n="admin.aicp.approve">موافقة ونشر</span>
+                      </button>
+                      <button class="btn btn-ghost" id="aicpRejectBtn" data-i18n="admin.aicp.reject">رفض</button>
+                    </div>
+                  </div>
+                  <div class="aicp-blocked" id="aicpBlocked" style="display:none;">
+                    <div class="blocked-box">
+                      <div class="blocked-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg></div>
+                      <div>
+                        <h4 data-i18n="admin.aicp.blockedTitle">تم حظر الإجراء بواسطة سياسة الأمان</h4>
+                        <p id="aicpBlockedMsg"></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="aicp-side">
+              <div class="panel-card">
+                <div class="panel-card-head">
+                  <h3 data-i18n="admin.aicp.versionsTitle">إصدارات المحتوى</h3>
+                  <span class="muted small" id="versionsCount">0</span>
+                </div>
+                <div class="versions-list" id="versionsList">
+                  <!-- JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Audit -->
+        <div class="admin-tab-panel" id="adminTab-audit">
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <div>
+                <h3 data-i18n="admin.audit.title">سجل التدقيق</h3>
+                <p class="muted small" data-i18n="admin.audit.desc">كل طلب AI، حظر، موافقة، رفض، وتراجع — مسجّل زمنياً.</p>
+              </div>
+              <div class="audit-filters">
+                <select id="auditFilter" class="select-input">
+                  <option value="all" data-i18n="admin.audit.filterAll">الكل</option>
+                  <option value="blocked" data-i18n="admin.audit.filterBlocked">محظور</option>
+                  <option value="approved" data-i18n="admin.audit.filterApproved">منشور</option>
+                  <option value="rejected" data-i18n="admin.audit.filterRejected">مرفوض</option>
+                  <option value="rollback" data-i18n="admin.audit.filterRollback">تراجع</option>
+                  <option value="info" data-i18n="admin.audit.filterInfo">معلومات</option>
+                </select>
+              </div>
+            </div>
+            <div class="audit-list" id="auditList">
+              <!-- JS -->
+            </div>
+            <div class="empty-table" id="auditEmpty" style="display:none;" data-i18n="admin.audit.empty">لا توجد سجلات بعد.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BOOKING MODAL (3-Step Flow) ==================== -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow" data-i18n="booking.eyebrow">جلسة تقييم vCISO</p>
+          <h2 class="modal-title" id="bookingModalTitle" data-i18n="booking.title">احجز جلسة التقييم</h2>
+        </div>
+        <button class="modal-close" id="bookingClose" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Stepper -->
+      <div class="stepper" id="bookingStepper">
+        <div class="step active" data-step="1"><span class="step-num">1</span><span data-i18n="booking.step1">بيانات الشركة</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span class="step-num">2</span><span data-i18n="booking.step2">اختر الموعد</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span class="step-num">3</span><span data-i18n="booking.step3">الدفع التجريبي</span></div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step 1: Intake -->
+        <div class="booking-step active" id="bookStep1">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fCompany" data-i18n="booking.company">اسم الشركة *</label>
+              <input type="text" id="fCompany" class="input" placeholder="مثال: شركة الأفق التقنية" required>
+            </div>
+            <div class="form-field">
+              <label for="fEmail" data-i18n="booking.email">البريد الإلكتروني للعمل *</label>
+              <input type="email" id="fEmail" class="input" placeholder="name@company.com" required>
+            </div>
+            <div class="form-field">
+              <label for="fSize" data-i18n="booking.size">حجم الشركة *</label>
+              <select id="fSize" class="input">
+                <option value="50-150" data-i18n="booking.size1">50–150 موظف</option>
+                <option value="150-500" selected data-i18n="booking.size2">150–500 موظف</option>
+                <option value="500-1000" data-i18n="booking.size3">500–1000 موظف</option>
+                <option value="1000+" data-i18n="booking.size4">أكثر من 1000 موظف</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fGoal" data-i18n="booking.goal">الهدف الأساسي / معيار الامتثال *</label>
+              <select id="fGoal" class="input">
+                <option value="SOC 2">SOC 2 Type II</option>
+                <option value="ISO 27001">ISO 27001</option>
+                <option value="Risk Management">إدارة المخاطر / Risk Management</option>
+                <option value="Incident Response">الاستجابة للحوادث / Incident Response</option>
+                <option value="vCISO Strategy">استراتيجية vCISO شاملة</option>
+              </select>
+            </div>
+          </div>
+          <div class="booking-context" id="bookingContext">
+            <!-- Current plan summary from builder -->
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="bookCancel1" data-i18n="booking.cancel">إلغاء</button>
+            <button class="btn btn-primary" id="bookNext1"><span data-i18n="booking.next">التالي: اختر الموعد</span></button>
+          </div>
+        </div>
+
+        <!-- Step 2: Scheduling -->
+        <div class="booking-step" id="bookStep2">
+          <div class="scheduler-layout">
+            <div class="scheduler-calendar">
+              <div class="cal-head">
+                <button class="cal-nav" id="calPrev" aria-label="الشهر السابق">&#8249;</button>
+                <strong id="calMonthLabel">—</strong>
+                <button class="cal-nav" id="calNext" aria-label="الشهر التالي">&#8250;</button>
+              </div>
+              <div class="cal-weekdays" id="calWeekdays"></div>
+              <div class="cal-grid" id="calGrid"></div>
+            </div>
+            <div class="scheduler-slots">
+              <p class="slots-title" id="slotsTitle" data-i18n="booking.chooseTime">اختر الوقت المتاح</p>
+              <div class="slots-list" id="slotsList">
+                <!-- JS -->
+              </div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="bookBack2" data-i18n="booking.back">رجوع</button>
+            <button class="btn btn-primary" id="bookNext2" disabled><span data-i18n="booking.nextPay">التالي: الدفع التجريبي</span></button>
+          </div>
+        </div>
+
+        <!-- Step 3: Simulated Checkout -->
+        <div class="booking-step" id="bookStep3">
+          <div class="demo-payment-banner">
+            <span class="payment-shield"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V5l7-3z"/><path d="M9 12l2 2 4-5"/></svg></span>
+            <div>
+              <strong data-i18n="booking.demoPayTitle">محاكاة آمنة للدفع — بدون أي رسوم حقيقية</strong>
+              <p data-i18n="booking.demoPayDesc">لا يتم إجراء أي اتصال بـ Stripe أو أي بوابة دفع. أدخل بيانات وهمية لاستكمال تجربة الحجز.</p>
+            </div>
+          </div>
+          <div class="checkout-layout">
+            <div class="checkout-form">
+              <div class="form-field">
+                <label for="cName" data-i18n="booking.cardName">اسم حامل البطاقة *</label>
+                <input type="text" id="cName" class="input" placeholder="Ahmed Al-Farsi" autocomplete="off" required>
+              </div>
+              <div class="form-field">
+                <label for="cNumber" data-i18n="booking.cardNumber">رقم البطاقة *</label>
+                <input type="text" id="cNumber" class="input mono" placeholder="4242 4242 4242 4242" inputmode="numeric" maxlength="19" autocomplete="off" required>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="cExp" data-i18n="booking.expiry">تاريخ الانتهاء *</label>
+                  <input type="text" id="cExp" class="input mono" placeholder="MM/YY" inputmode="numeric" maxlength="5" autocomplete="off" required>
+                </div>
+                <div class="form-field">
+                  <label for="cCvc" data-i18n="booking.cvc">CVC *</label>
+                  <input type="text" id="cCvc" class="input mono" placeholder="123" inputmode="numeric" maxlength="4" autocomplete="off" required>
+                </div>
+              </div>
+              <p class="card-error" id="cardError" hidden></p>
+            </div>
+            <div class="checkout-summary">
+              <h4 data-i18n="booking.billingSummary">ملخص الفاتورة</h4>
+              <div id="checkoutSummaryLines"></div>
+              <div class="checkout-total-row">
+                <span data-i18n="booking.dueToday">المستحق اليوم (تجريبي)</span>
+                <strong id="checkoutDue">$0.00</strong>
+              </div>
+              <p class="checkout-note" data-i18n="booking.checkoutNote">جلسة التقييم مجانية — يتم حفظ سجل المحاكاة فقط.</p>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="bookBack3" data-i18n="booking.back">رجوع</button>
+            <button class="btn btn-primary" id="bookSubmitBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-i18n="booking.confirmDemo">تأكيد الحجز (محاكاة)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4: Receipt -->
+        <div class="booking-step" id="bookStep4">
+          <div class="receipt">
+            <div class="receipt-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3 data-i18n="booking.receiptTitle">تم تأكيد حجزك بنجاح!</h3>
+            <p class="muted" data-i18n="booking.receiptDesc">تم حفظ بياناتك محلياً وإضافتها إلى بوابة العميل ولوحة الإدارة.</p>
+            <div class="receipt-details" id="receiptDetails"></div>
+            <div class="receipt-actions">
+              <button class="btn btn-primary" id="receiptPortalBtn" data-i18n="booking.goPortal">عرض بوابة العميل</button>
+              <button class="btn btn-ghost" id="receiptCloseBtn" data-i18n="booking.close">إغلاق</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Preview Modal -->
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow" data-i18n="portal.reports.preview">معاينة التقرير</p>
+          <h2 class="modal-title" id="reportModalTitle">—</h2>
+        </div>
+        <button class="modal-close" id="reportClose" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="reportModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
